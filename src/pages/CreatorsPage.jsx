@@ -58,7 +58,7 @@ export default function CreatorsPage() {
         <div className="container">
           <h1 className="page-title">Conte a história da Legè do seu jeito.</h1>
           <p className="lead-text">
-            Rascunho interno — programa para criadores de conteúdo locais produzirem vídeos autênticos sobre a padaria mais antiga de Atibaia, com Kit de Mídia oficial, orientações criativas e cachê estimado entre R$ 300 e R$ 600.
+            Programa exclusivo para criadores de conteúdo locais produzirem vídeos autênticos sobre a padaria mais antiga de Atibaia, com Kit de Mídia oficial, orientações criativas e cachê estimado entre R$ 300 e R$ 600.
           </p>
         </div>
       </section>
