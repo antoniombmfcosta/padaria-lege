@@ -7,7 +7,7 @@ const TOPICS = [
     id: 'historia',
     label: '🥖 Nossa história desde 1908',
     reply:
-      'A Legè nasceu da tradição que atravessa Atibaia desde 1908! Cada fornada carrega receitas passadas de geração em geração, mantendo o calor da padaria de bairro com qualidade artesanal.',
+      'A Legè nasceu das mãos de Basílio Pedro Legè, imigrante italiano que acendeu nosso forno a lenha em Atibaia em 1908! Cada fornada preserva o tempo certo da massa e mais de um século de tradição.',
     ctaLabel: 'Ler história completa',
     route: '/historia',
   },
@@ -15,8 +15,8 @@ const TOPICS = [
     id: 'provar',
     label: '🥪 O que provar hoje?',
     reply:
-      'Se vier agora, recomendo nosso Sanduíche Artesanal na Chapa no pão francês estalando, o Sonho Clássico de Creme e um cappuccino quentinho para acompanhar!',
-    ctaLabel: 'Abrir o Cardápio',
+      'Hoje recomendo a Baguete Francesa de Fermentação Natural, nosso Toast no Pão Italiano, a Panqueca nº 6 (Festival de Sobremesas!) ou o Cannoli de Creme e Doce de Leite.',
+    ctaLabel: 'Explorar os 17 itens do Cardápio',
     route: '/cardapio',
   },
   {
@@ -31,7 +31,7 @@ const TOPICS = [
     id: 'ugc',
     label: '🎬 Quero criar conteúdo (UGC)',
     reply:
-      'Adoramos receber criadores locais! Temos um programa de UGC com Kit de Mídia, degustação na loja e remuneração estimada entre R$ 300 e R$ 600.',
+      'Adoramos receber criadores locais! Temos um programa de UGC com Kit de Mídia oficial, degustação na loja e remuneração estimada entre R$ 300 e R$ 600.',
     ctaLabel: 'Ir para página de Criadores',
     route: '/criadores',
   },

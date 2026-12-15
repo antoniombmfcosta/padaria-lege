@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, BookOpen, Camera, CheckCircle2, Film, Package, Send, Sparkles } from 'lucide-react';
+import { BookOpen, Camera, CheckCircle2, Film, Package, Send, Sparkles } from 'lucide-react';
 
 const MEDIA_KIT = [
   {
@@ -10,12 +10,12 @@ const MEDIA_KIT = [
   {
     icon: Package,
     title: 'Voucher de Degustação na Loja',
-    text: 'Seleção de pães artesanais, sanduíche na chapa, sonho de creme e café para compor as cenas.',
+    text: 'Seleção de pães artesanais, brunch, panquecas, lanches e confeitaria clássica para compor as cenas.',
   },
   {
     icon: Film,
     title: 'Acesso Guiado às Fornadas',
-    text: 'Horários combinados para captar o vapor do pão saindo do forno e os detalhes do balcão sem pressa.',
+    text: 'Horários combinados para captar o forno a lenha, o vapor do pão fresco e os detalhes do balcão.',
   },
   {
     icon: Sparkles,
@@ -27,7 +27,7 @@ const MEDIA_KIT = [
 const GUIDELINES = [
   'Formato vertical (9:16), resolução mínima 1080p, duração recomendada entre 30 e 60 segundos.',
   'Preferir luz natural das janelas ou iluminação quente do balcão — evitar flash direto.',
-  'Captar sons reais e texturas: casca do pão estalando, queijo derretendo na chapa, café sendo servido.',
+  'Captar sons reais e texturas: casca do pão estalando, queijo derretendo, café sendo servido.',
   'Contar uma história verdadeira: o ritual da manhã em Atibaia, memória afetiva ou dica de onde ir na cidade.',
 ];
 
@@ -60,7 +60,7 @@ export default function CreatorsPage() {
     <>
       <section className="page-hero-band">
         <div className="container">
-          <span className="eyebrow">Programa de Criadores · UGC · Piloto da Karen</span>
+          <span className="eyebrow">Programa de Criadores · UGC</span>
           <h1 className="page-title">Conte a história da Legè do seu jeito.</h1>
           <p className="lead-text">
             Convidamos criadores de conteúdo locais e apaixonados por gastronomia para produzir vídeos autênticos sobre a padaria mais antiga de Atibaia — com Kit de Mídia oficial, orientações criativas e cachê estimado entre R$ 300 e R$ 600.
@@ -294,11 +294,6 @@ export default function CreatorsPage() {
                 </div>
               </form>
             )}
-          </div>
-
-          <div className="pilot-handoff-note">
-            <Award size={16} style={{ verticalAlign: 'text-bottom', marginRight: 6, color: 'var(--accent-terracotta)' }} />
-            <strong>Nota do Piloto · Espaço da Karen:</strong> Esta página já reúne os 4 pilares do programa de UGC (Kit de Mídia, Orientações, Valores de R$ 300 a R$ 600 e Questionário funcional). Você pode sugerir o nome definitivo da aba no menu (ex.: <em>Criadores</em>, <em>Comunidade</em> ou <em>Colab Legè</em>) e enviar no Word/Canva os textos finais para ajustarmos!
           </div>
         </div>
       </section>

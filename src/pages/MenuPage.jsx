@@ -1,13 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { MENU_ITEMS } from '../data/bakeryData';
-
-const CATEGORIES = [
-  'Todos',
-  'Pães & Fornada',
-  'Sanduíches & Chapa',
-  'Confeitaria & Doces',
-  'Cafeteria',
-];
+import { Sparkles } from 'lucide-react';
+import { MENU_CATEGORIES, MENU_ITEMS } from '../data/bakeryData';
 
 export default function MenuPage() {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
@@ -26,10 +19,10 @@ export default function MenuPage() {
     <>
       <section className="page-hero-band">
         <div className="container">
-          <span className="eyebrow">Cardápio Interativo · Piloto do Vitor</span>
-          <h1 className="page-title">Do forno para o seu balcão favorito.</h1>
+          <span className="eyebrow">Cardápio · Padaria Legè</span>
+          <h1 className="page-title">Do forno a lenha para o seu balcão favorito.</h1>
           <p className="lead-text">
-            Explore nossas especialidades por categoria. No computador, passe o mouse sobre qualquer prato; no celular, toque no card para revelar o segredo de preparo.
+            Navegue pelas 4 categorias da casa. Passe o mouse sobre qualquer produto — ou toque no celular — para revelar a descrição completa e o destaque da cozinha.
           </p>
         </div>
       </section>
@@ -37,18 +30,27 @@ export default function MenuPage() {
       <section className="section">
         <div className="container">
           <div className="filter-pills" role="tablist" aria-label="Categorias do cardápio">
-            {CATEGORIES.map((category) => (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={selectedCategory === category}
-                className={`filter-pill${selectedCategory === category ? ' active' : ''}`}
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </button>
-            ))}
+            {MENU_CATEGORIES.map((category) => {
+              const count =
+                category === 'Todos'
+                  ? MENU_ITEMS.length
+                  : MENU_ITEMS.filter((i) => i.category === category).length;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedCategory === category}
+                  className={`filter-pill${selectedCategory === category ? ' active' : ''}`}
+                  onClick={() => {
+                    setSelectedCategory(category);
+                    setExpandedId(null);
+                  }}
+                >
+                  {category} <span className="filter-pill-count">{count}</span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="menu-grid">
@@ -57,29 +59,44 @@ export default function MenuPage() {
               return (
                 <article
                   key={item.id}
-                  className={`menu-card${isExpanded ? ' is-expanded' : ''}`}
+                  className={`menu-card menu-card-reveal${isExpanded ? ' is-expanded' : ''}`}
                   onClick={() => handleCardClick(item.id)}
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleCardClick(item.id);
+                    }
+                  }}
                 >
                   <div className="menu-card-media">
-                    <img src={item.image} alt={item.name} />
-                    <span className="menu-card-tag">{item.tag}</span>
-                    <span className="menu-card-hover-badge">{item.price}</span>
+                    <img src={item.image} alt={item.name} loading="lazy" />
                   </div>
+
                   <div className="menu-card-body">
                     <span className="menu-card-category">{item.category}</span>
-                    <div className="menu-card-top">
-                      <h2 className="menu-card-title">{item.name}</h2>
+                    <h2 className="menu-card-title">{item.name}</h2>
+
+                    <div className="menu-card-hint">
+                      <span className="hint-desktop">Passe o mouse para detalhes</span>
+                      <span className="hint-touch">Toque para ver detalhes</span>
                     </div>
-                    <p className="menu-card-desc">{item.description}</p>
-                    <div className="menu-card-secret">{item.secret}</div>
+
+                    <div className="menu-card-drawer">
+                      <p className="menu-card-desc">{item.description}</p>
+                      <div className="menu-card-highlight-pill">
+                        <Sparkles size={13} />
+                        <span>{item.tag}</span>
+                      </div>
+                    </div>
                   </div>
                 </article>
               );
             })}
           </div>
 
-          <div className="pilot-handoff-note">
-            <strong>Nota do Piloto · Espaço do Vitor:</strong> Este cardápio já está configurado com filtros por categoria, efeito de zoom suave na foto, destaque da tag dourada e abertura de detalhes no <em>hover</em> (desktop) e no toque (celular). Basta enviar no Word ou Canva os nomes reais, descrições curtas, tags e fotos dos produtos que substituímos instantaneamente.
+          <div className="editorial-disclaimer">
+            <strong>Recomendação editorial:</strong> Imagens produzidas em caráter ilustrativo para esta apresentação acadêmica. Na entrega oficial à Padaria Legè, recomendamos substituir pelas fotografias reais de cada produto e confirmar os valores vigentes no balcão.
           </div>
         </div>
       </section>

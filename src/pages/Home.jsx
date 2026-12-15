@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Camera, Clock, MapPin, Sparkles, UtensilsCrossed } from 'lucide-react';
 import { BAKERY_INFO, MENU_ITEMS } from '../data/bakeryData';
@@ -7,7 +7,12 @@ const PILLARS = [
   {
     stat: '1908',
     label: 'Raízes em Atibaia',
-    desc: 'Tradição centenária que acompanha o crescimento da cidade.',
+    desc: 'Fundada por Basílio Pedro Legè com tradição artesanal italiana.',
+  },
+  {
+    stat: 'Lenha',
+    label: 'Forno aceso todo dia',
+    desc: 'O calor que garante casca crocante e sabor inesquecível.',
   },
   {
     stat: '2 Lojas',
@@ -15,19 +20,15 @@ const PILLARS = [
     desc: 'Av. da Saudade, 163 e Al. Prof. Lucas Nogueira Garcez, 1677.',
   },
   {
-    stat: '25 min',
-    label: 'Fornadas contínuas',
-    desc: 'Pão francês crocante e quentinho saindo ao longo de todo o dia.',
-  },
-  {
-    stat: '100%',
-    label: 'Receitas da casa',
-    desc: 'Do pão na chapa aos sonhos clássicos de creme feitos diariamente.',
+    stat: '17+',
+    label: 'Clássicos & Brunch',
+    desc: 'Da fermentação natural aos cannolis e panquecas especiais.',
   },
 ];
 
 export default function Home() {
-  const featuredItems = MENU_ITEMS.slice(0, 3);
+  const featuredItems = MENU_ITEMS.filter((item) => item.featured);
+  const [expandedId, setExpandedId] = useState(null);
 
   const openFabio = () => {
     window.dispatchEvent(new CustomEvent('open-fabio-mascot'));
@@ -38,7 +39,7 @@ export default function Home() {
       <section className="hero-section">
         <img
           src="./images/hero-bakery.jpg"
-          alt="Balcão da Padaria Legè com pães artesanais recém-saídos do forno"
+          alt="Balcão da Padaria Legè com pães artesanais recém-saídos do forno a lenha"
           className="hero-bg-img"
         />
         <div className="hero-overlay" />
@@ -49,10 +50,10 @@ export default function Home() {
               Patrimônio vivo de Atibaia · Desde {BAKERY_INFO.foundedYear}
             </span>
             <h1 className="hero-title">
-              Mais de um século tirando memórias <em>quentinhas</em> do forno.
+              Mais de um século tirando memórias <em>quentinhas</em> do forno a lenha.
             </h1>
             <p className="hero-subtitle">
-              A mais antiga padaria de Atibaia une o ritual do pão fresco da madrugada, a confeitaria clássica e a hospitalidade de quem recebe gerações à mesa.
+              A mais antiga padaria de Atibaia nasceu das mãos de Basílio Pedro Legè e segue unindo raízes italianas, panificação artesanal e novas gerações à mesa.
             </p>
             <div className="hero-actions">
               <Link to="/cardapio" className="btn btn-light">
@@ -67,7 +68,7 @@ export default function Home() {
                 className="btn btn-outline-light"
                 onClick={openFabio}
               >
-                Chamar o Fábio
+                Falar com o Fábio
               </button>
             </div>
           </div>
@@ -90,42 +91,42 @@ export default function Home() {
         <div className="container">
           <div className="editorial-split">
             <div>
-              <span className="eyebrow">Nossa História · Página do António</span>
+              <span className="eyebrow">Nossa História · Desde 1908</span>
               <h2 className="section-heading">
-                Onde Atibaia acorda junto com o cheiro de pão assado.
+                Tudo começou com um forno a lenha.
               </h2>
               <p className="lead-text" style={{ marginBottom: 18 }}>
-                Desde 1908, a tradição da Padaria Legè faz parte da paisagem afetiva de Atibaia. Do primeiro café no balcão do Centro aos encontros de fim de tarde na Alameda Lucas, cada detalhe preserva o tempo da fermentação e o cuidado artesanal.
+                A Padaria Legè nasceu das mãos de <strong>Basílio Pedro Legè</strong>, imigrante italiano que trouxe para Atibaia a tradição da panificação artesanal europeia: receitas originais, ingredientes escolhidos a dedo e cada fornada feita no tempo certo.
               </p>
               <p style={{ color: 'var(--text-muted)', margin: 0 }}>
-                Mais do que uma padaria, somos um ponto de encontro entre avós que trazem suas lembranças e uma nova geração que descobre os sabores clássicos da cidade.
+                Avós, pais e netos dividem as mesmas mesas para o pão na chapa, os sonhos açucarados da tarde e os pães doces dos fins de semana — mantendo viva a memória afetiva da cidade.
               </p>
 
               <div className="quote-box">
                 <p>
-                  “A receita continua a mesma: respeito ao tempo da massa, forno sempre aceso e sorriso pronto no balcão.”
+                  “Seguimos fiéis ao que Basílio começou: fazer pão de verdade, com tempo, com fogo e com carinho em cada receita.”
                 </p>
-                <span>Fábio · Anfitrião da Padaria Legè</span>
+                <span>Padaria Legè · Tradição em Atibaia desde 1908</span>
               </div>
 
               <div style={{ marginTop: 26, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <Link to="/historia" className="btn btn-primary">
-                  Conhecer a linha do tempo
+                  Ler história completa
                   <ArrowRight size={16} />
                 </Link>
                 <Link to="/unidades" className="btn btn-secondary">
-                  Ver endereços
+                  Ver unidades
                 </Link>
               </div>
             </div>
 
             <div className="editorial-image-frame">
               <img
-                src="./images/menu-paes.jpg"
-                alt="Cesta de pães franceses e artesanais da Padaria Legè"
+                src="./images/menu-baguete.jpg"
+                alt="Baguetes francesas de fermentação natural da Padaria Legè"
               />
               <span className="editorial-caption-pill">
-                Fornadas contínuas · Centro &amp; Vila Thais
+                Forno a lenha &amp; fermentação natural · Atibaia/SP
               </span>
             </div>
           </div>
@@ -136,36 +137,50 @@ export default function Home() {
         <div className="container">
           <div className="section-head-row">
             <div>
-              <span className="eyebrow">Clássicos do Balcão</span>
+              <span className="eyebrow">Destaques do Cardápio</span>
               <h2 className="section-heading" style={{ marginBottom: 6 }}>
-                Sabores que contam a nossa história
+                Sabores que unem tradição e brunch
               </h2>
               <p className="lead-text">
-                Passe o mouse ou toque em cada item para descobrir o segredo de preparo da casa.
+                Passe o mouse ou toque em cada prato para descobrir a descrição e o destaque da casa.
               </p>
             </div>
             <Link to="/cardapio" className="btn btn-secondary">
-              Ver cardápio completo
+              Ver os 17 itens do cardápio
               <ArrowRight size={16} />
             </Link>
           </div>
 
           <div className="menu-grid">
-            {featuredItems.map((item) => (
-              <article className="menu-card" key={item.id}>
-                <div className="menu-card-media">
-                  <img src={item.image} alt={item.name} />
-                  <span className="menu-card-tag">{item.tag}</span>
-                  <span className="menu-card-hover-badge">{item.price}</span>
-                </div>
-                <div className="menu-card-body">
-                  <span className="menu-card-category">{item.category}</span>
-                  <h3 className="menu-card-title">{item.name}</h3>
-                  <p className="menu-card-desc">{item.description}</p>
-                  <div className="menu-card-secret">{item.secret}</div>
-                </div>
-              </article>
-            ))}
+            {featuredItems.map((item) => {
+              const isExpanded = expandedId === item.id;
+              return (
+                <article
+                  className={`menu-card menu-card-reveal${isExpanded ? ' is-expanded' : ''}`}
+                  key={item.id}
+                  onClick={() => setExpandedId((prev) => (prev === item.id ? null : item.id))}
+                >
+                  <div className="menu-card-media">
+                    <img src={item.image} alt={item.name} />
+                  </div>
+                  <div className="menu-card-body">
+                    <span className="menu-card-category">{item.category}</span>
+                    <h3 className="menu-card-title">{item.name}</h3>
+                    <div className="menu-card-hint">
+                      <span className="hint-desktop">Passe o mouse para detalhes</span>
+                      <span className="hint-touch">Toque para ver detalhes</span>
+                    </div>
+                    <div className="menu-card-drawer">
+                      <p className="menu-card-desc">{item.description}</p>
+                      <div className="menu-card-highlight-pill">
+                        <Sparkles size={13} />
+                        <span>{item.tag}</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -177,12 +192,12 @@ export default function Home() {
               <div className="icon-badge">
                 <Camera size={22} />
               </div>
-              <span className="eyebrow">UGC &amp; Comunidade · Página da Karen</span>
+              <span className="eyebrow">Programa de Criadores · UGC</span>
               <h3 className="serif-title" style={{ fontSize: '1.85rem' }}>
                 Crie conteúdo com a Legè
               </h3>
               <p style={{ color: 'var(--text-muted)', marginBottom: 22 }}>
-                Você cria vídeos autênticos de gastronomia, rotina ou lifestyle em Atibaia e região? Conheça nosso programa de criadores com Kit de Mídia, degustação e remuneração de R$ 300 a R$ 600.
+                Você cria vídeos autênticos de gastronomia, rotina ou lifestyle em Atibaia e região? Conheça nosso programa de criadores com Kit de Mídia oficial, degustação na loja e remuneração de R$ 300 a R$ 600.
               </p>
               <Link to="/criadores" className="btn btn-primary">
                 Quero me candidatar

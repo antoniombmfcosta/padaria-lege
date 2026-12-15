@@ -12,10 +12,10 @@ export default function Footer() {
               Padaria Legè
             </div>
             <p style={{ color: 'rgba(251, 248, 243, 0.72)', fontSize: '0.92rem', maxWidth: '34ch', margin: '0 0 14px' }}>
-              A mais antiga padaria de Atibaia. Mais de um século unindo fornadas frescas, confeitaria clássica e hospitalidade.
+              A mais antiga padaria de Atibaia. Desde 1908, mantendo o forno a lenha aceso com raízes italianas, panificação artesanal e hospitalidade.
             </p>
             <span style={{ fontSize: '0.8rem', color: '#C69249', fontWeight: 600 }}>
-              Atibaia · São Paulo · Desde {BAKERY_INFO.foundedYear}
+              Atibaia · São Paulo · {BAKERY_INFO.instagram}
             </span>
           </div>
 
@@ -50,8 +50,8 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Padaria Legè · Atibaia/SP. Todos os direitos reservados.</span>
-          <span>Piloto Acadêmico · António Costa, Karen &amp; Vitor</span>
+          <span>© {new Date().getFullYear()} Padaria Legè · Atibaia/SP. Tradição desde {BAKERY_INFO.foundedYear}.</span>
+          <span>Projeto Acadêmico · António Costa, Karen &amp; Vitor</span>
         </div>
       </div>
     </footer>
