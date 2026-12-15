@@ -45,7 +45,6 @@ export default function Footer() {
               <li><Link to="/">Início</Link></li>
               <li><Link to="/historia">Nossa História</Link></li>
               <li><Link to="/cardapio">Cardápio</Link></li>
-              <li><Link to="/criadores">Criadores (UGC)</Link></li>
               <li><Link to="/unidades">Unidades &amp; Rotas</Link></li>
             </ul>
           </div>

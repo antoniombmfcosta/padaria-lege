@@ -27,14 +27,6 @@ const TOPICS = [
     ctaLabel: 'Ver endereços e mapas',
     route: '/unidades',
   },
-  {
-    id: 'ugc',
-    label: '🎬 Quero criar conteúdo (UGC)',
-    reply:
-      'Adoramos receber criadores locais! Temos um programa de UGC com Kit de Mídia oficial, degustação na loja e remuneração estimada entre R$ 300 e R$ 600.',
-    ctaLabel: 'Ir para página de Criadores',
-    route: '/criadores',
-  },
 ];
 
 export default function FabioMascot() {

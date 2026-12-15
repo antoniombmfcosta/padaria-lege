@@ -19,7 +19,6 @@ export default function MenuPage() {
     <>
       <section className="page-hero-band">
         <div className="container">
-          <span className="eyebrow">Cardápio · Padaria Legè</span>
           <h1 className="page-title">Do forno a lenha para o seu balcão favorito.</h1>
           <p className="lead-text">
             Navegue pelas 4 categorias da casa. Passe o mouse sobre qualquer produto — ou toque no celular — para revelar a descrição completa e o destaque da cozinha.
@@ -74,7 +73,6 @@ export default function MenuPage() {
                   </div>
 
                   <div className="menu-card-body">
-                    <span className="menu-card-category">{item.category}</span>
                     <h2 className="menu-card-title">{item.name}</h2>
 
                     <div className="menu-card-hint">

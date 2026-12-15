@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Flame } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BAKERY_INFO, HISTORY_CHAPTERS } from '../data/bakeryData';
 
 export default function HistoryPage() {
@@ -8,7 +8,6 @@ export default function HistoryPage() {
     <>
       <section className="page-hero-band">
         <div className="container">
-          <span className="eyebrow">Nossa História · Desde {BAKERY_INFO.foundedYear}</span>
           <h1 className="page-title">
             Desde 1908, a memória afetiva de Atibaia em forma de pão.
           </h1>
@@ -35,26 +34,24 @@ export default function HistoryPage() {
             </div>
           </div>
 
-          <div className="timeline-grid">
+          <div className="editorial-chapters">
             {HISTORY_CHAPTERS.map((chapter) => (
-              <article className="timeline-card" key={chapter.num}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                  <span className="eyebrow" style={{ marginBottom: 0 }}>
-                    {chapter.era}
-                  </span>
-                  <span className="timeline-year" style={{ fontSize: '1.5rem', marginBottom: 0, opacity: 0.45 }}>
-                    {chapter.num}
-                  </span>
+              <article className="editorial-chapter-item" key={chapter.num}>
+                <div className="editorial-chapter-meta">
+                  <span className="editorial-chapter-num">{chapter.num}</span>
+                  <span className="editorial-chapter-era">{chapter.era}</span>
                 </div>
-                <h2 className="serif-title" style={{ fontSize: '1.55rem', marginBottom: 14 }}>
-                  {chapter.title}
-                </h2>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  {chapter.paragraphs.map((text, idx) => (
-                    <p key={idx} style={{ color: 'var(--text-muted)', margin: 0 }}>
-                      {text}
-                    </p>
-                  ))}
+                <div className="editorial-chapter-body">
+                  <h2 className="serif-title" style={{ fontSize: '1.65rem', marginBottom: 14 }}>
+                    {chapter.title}
+                  </h2>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    {chapter.paragraphs.map((text, idx) => (
+                      <p key={idx} style={{ color: 'var(--text-muted)', margin: 0 }}>
+                        {text}
+                      </p>
+                    ))}
+                  </div>
                 </div>
               </article>
             ))}
@@ -75,10 +72,6 @@ export default function HistoryPage() {
               </span>
             </div>
             <div>
-              <span className="eyebrow">
-                <Flame size={14} />
-                Raízes Italianas &amp; Forno a Lenha
-              </span>
               <h2 className="section-heading">
                 Com tempo, com fogo e com carinho em cada receita.
               </h2>

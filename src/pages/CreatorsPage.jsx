@@ -1,26 +1,22 @@
 import React, { useState } from 'react';
-import { BookOpen, Camera, CheckCircle2, Film, Package, Send, Sparkles } from 'lucide-react';
+import { CheckCircle2, Send } from 'lucide-react';
 
 const MEDIA_KIT = [
   {
-    icon: BookOpen,
     title: 'Guia Visual & Tom da Marca',
     text: 'Paleta editorial, logo oficial da Padaria Legè, fontes recomendadas e referências de enquadramento.',
   },
   {
-    icon: Package,
     title: 'Voucher de Degustação na Loja',
     text: 'Seleção de pães artesanais, brunch, panquecas, lanches e confeitaria clássica para compor as cenas.',
   },
   {
-    icon: Film,
     title: 'Acesso Guiado às Fornadas',
     text: 'Horários combinados para captar o forno a lenha, o vapor do pão fresco e os detalhes do balcão.',
   },
   {
-    icon: Sparkles,
     title: 'Selos Históricos “Desde 1908”',
-    text: 'Figurinhas e elementos gráficos leves para valorizar o storytelling em Reels e TikTok.',
+    text: 'Elementos gráficos leves para valorizar o storytelling em Reels e TikTok.',
   },
 ];
 
@@ -60,38 +56,30 @@ export default function CreatorsPage() {
     <>
       <section className="page-hero-band">
         <div className="container">
-          <span className="eyebrow">Programa de Criadores · UGC</span>
           <h1 className="page-title">Conte a história da Legè do seu jeito.</h1>
           <p className="lead-text">
-            Convidamos criadores de conteúdo locais e apaixonados por gastronomia para produzir vídeos autênticos sobre a padaria mais antiga de Atibaia — com Kit de Mídia oficial, orientações criativas e cachê estimado entre R$ 300 e R$ 600.
+            Rascunho interno — programa para criadores de conteúdo locais produzirem vídeos autênticos sobre a padaria mais antiga de Atibaia, com Kit de Mídia oficial, orientações criativas e cachê estimado entre R$ 300 e R$ 600.
           </p>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <div style={{ marginBottom: 34 }}>
-            <span className="eyebrow">01 · O que você recebe</span>
-            <h2 className="section-heading">Kit de Mídia Oficial para Criadores</h2>
-          </div>
+          <h2 className="section-heading" style={{ marginBottom: 28 }}>
+            Kit de Mídia Oficial para Criadores
+          </h2>
 
-          <div className="four-col-grid">
-            {MEDIA_KIT.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div className="surface-card" key={item.title} style={{ padding: 24 }}>
-                  <div className="icon-badge">
-                    <Icon size={20} />
-                  </div>
-                  <h3 className="serif-title" style={{ fontSize: '1.22rem', marginBottom: 8 }}>
-                    {item.title}
-                  </h3>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: 0 }}>
-                    {item.text}
-                  </p>
-                </div>
-              );
-            })}
+          <div className="heritage-ledger">
+            {MEDIA_KIT.map((item) => (
+              <div className="heritage-ledger-item" key={item.title}>
+                <h3 className="serif-title" style={{ fontSize: '1.22rem', marginBottom: 8 }}>
+                  {item.title}
+                </h3>
+                <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: 0 }}>
+                  {item.text}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -99,10 +87,9 @@ export default function CreatorsPage() {
       <section className="section section-warm">
         <div className="container">
           <div className="two-col-grid">
-            <div className="surface-card">
-              <span className="eyebrow">02 · Orientações Criativas</span>
+            <div className="editorial-location-block" style={{ backgroundColor: '#FFFFFF' }}>
               <h2 className="section-heading" style={{ fontSize: '1.9rem' }}>
-                Como produzir conteúdos que conectam
+                Orientações Criativas
               </h2>
               <ul style={{ paddingLeft: 20, margin: '18px 0 0', display: 'flex', flexDirection: 'column', gap: 12, color: 'var(--text-muted)' }}>
                 {GUIDELINES.map((line) => (
@@ -111,8 +98,7 @@ export default function CreatorsPage() {
               </ul>
             </div>
 
-            <div className="surface-card" style={{ backgroundColor: 'var(--bg-taupe)', borderColor: 'var(--border-strong)' }}>
-              <span className="eyebrow">03 · Remuneração Estimada</span>
+            <div className="editorial-location-block" style={{ backgroundColor: 'var(--bg-taupe)' }}>
               <h2 className="section-heading" style={{ fontSize: '1.9rem' }}>
                 Investimento por produção: R$ 300 a R$ 600
               </h2>
@@ -149,10 +135,6 @@ export default function CreatorsPage() {
       <section className="section" id="candidatura">
         <div className="container" style={{ maxWidth: 880 }}>
           <div style={{ textAlign: 'center', marginBottom: 34 }}>
-            <span className="eyebrow">
-              <Camera size={14} />
-              04 · Questionário de Candidatura
-            </span>
             <h2 className="section-heading">Inscreva seu perfil para a próxima seleção</h2>
             <p className="lead-text" style={{ margin: '0 auto' }}>
               Preencha seus dados abaixo. Nossa equipe analisa cada perfil com atenção e retorna pelo WhatsApp ou e-mail.
@@ -162,9 +144,7 @@ export default function CreatorsPage() {
           <div className="surface-card">
             {submitted ? (
               <div style={{ textAlign: 'center', padding: '24px 12px' }}>
-                <div className="icon-badge" style={{ width: 58, height: 58, margin: '0 auto 16px' }}>
-                  <CheckCircle2 size={28} />
-                </div>
+                <CheckCircle2 size={36} color="var(--accent-terracotta)" style={{ margin: '0 auto 14px' }} />
                 <h3 className="serif-title" style={{ fontSize: '1.9rem' }}>
                   Candidatura registrada com sucesso!
                 </h3>

@@ -7,7 +7,6 @@ const NAV_ITEMS = [
   { to: '/', label: 'Início', end: true },
   { to: '/historia', label: 'História' },
   { to: '/cardapio', label: 'Cardápio' },
-  { to: '/criadores', label: 'Criadores' },
   { to: '/unidades', label: 'Unidades' },
 ];
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, ExternalLink, Gift, MapPin } from 'lucide-react';
+import { Clock, ExternalLink, MapPin } from 'lucide-react';
 import { BAKERY_INFO } from '../data/bakeryData';
 
 export default function LocationsPage() {
@@ -7,10 +7,9 @@ export default function LocationsPage() {
     <>
       <section className="page-hero-band">
         <div className="container">
-          <span className="eyebrow">Unidades &amp; Encomendas · Atibaia/SP</span>
           <h1 className="page-title">Duas casas para receber você todos os dias.</h1>
           <p className="lead-text">
-            Seja para o pão quentinho logo cedo no Centro ou para um encontro sem pressa na Alameda Lucas Nogueira Garcez, a Padaria Legè espera por você.
+            Seja para o pão quentinho logo cedo no Centro ou para um encontro sem pressa na Alameda Lucas Nogueira Garcez, a Padaria Legè espera por você em Atibaia.
           </p>
         </div>
       </section>
@@ -19,16 +18,13 @@ export default function LocationsPage() {
         <div className="container">
           <div className="two-col-grid">
             {BAKERY_INFO.locations.map((loc) => (
-              <article className="surface-card" key={loc.id}>
-                <div className="icon-badge">
-                  <MapPin size={22} />
-                </div>
-                <span className="eyebrow">{loc.cityState}</span>
-                <h2 className="serif-title" style={{ fontSize: '1.75rem' }}>
+              <article className="editorial-location-block" key={loc.id}>
+                <h2 className="serif-title" style={{ fontSize: '1.8rem', marginBottom: 10 }}>
                   {loc.name}
                 </h2>
-                <p style={{ fontSize: '1.04rem', fontWeight: 600, marginBottom: 8 }}>
-                  {loc.address}
+                <p style={{ fontSize: '1.05rem', fontWeight: 600, margin: '0 0 8px', display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <MapPin size={17} color="var(--accent-terracotta)" />
+                  {loc.address} · {loc.cityState}
                 </p>
                 <p style={{ color: 'var(--text-muted)', marginBottom: 18 }}>
                   {loc.highlight}
@@ -56,10 +52,6 @@ export default function LocationsPage() {
         <div className="container">
           <div className="editorial-split">
             <div>
-              <span className="eyebrow">
-                <Gift size={14} />
-                Encomendas &amp; Cestas Especiais
-              </span>
               <h2 className="section-heading">
                 Leve a mesa da Legè para o seu evento ou presente.
               </h2>
@@ -67,7 +59,7 @@ export default function LocationsPage() {
                 Montamos tábuas de pães artesanais, kits de café da manhã para empresas em Atibaia, cestas comemorativas e bolos sob encomenda preparados no dia da entrega.
               </p>
             </div>
-            <div className="surface-card">
+            <div className="editorial-location-block" style={{ backgroundColor: '#FFFFFF' }}>
               <h3 className="serif-title" style={{ fontSize: '1.5rem' }}>
                 Atendimento direto no balcão
               </h3>

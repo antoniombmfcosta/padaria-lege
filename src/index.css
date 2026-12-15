@@ -422,22 +422,83 @@ textarea {
   gap: 12px;
 }
 
-/* Pillars Band */
-.pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-top: -42px;
-  position: relative;
-  z-index: 5;
+/* Heritage Editorial Ledger (Anti-SaaS Card Rule) */
+.heritage-band {
+  background-color: var(--bg-warm);
+  border-bottom: 1px solid var(--border-warm);
+  padding: 36px 0;
 }
 
-.pillar-card {
-  background-color: var(--bg-card);
+.heritage-ledger {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.heritage-ledger-item {
+  border-top: 2px solid var(--accent-gold);
+  padding-top: 14px;
+}
+
+.locations-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.locations-ledger-row {
+  padding-top: 18px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.editorial-chapters {
+  display: flex;
+  flex-direction: column;
+}
+
+.editorial-chapter-item {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 36px;
+  padding: 34px 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.editorial-chapter-item:last-child {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.editorial-chapter-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.editorial-chapter-num {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-gold);
+}
+
+.editorial-chapter-era {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+}
+
+.editorial-location-block {
+  border-top: 2px solid var(--accent-gold);
+  padding: 24px 0 8px;
+}
+
+.editorial-location-block.surface-pad,
+.section-dark .editorial-location-block {
+  border-top: none;
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-md);
-  padding: 24px 22px;
-  box-shadow: var(--shadow-soft);
+  padding: 28px;
 }
 
 .pillar-stat {
@@ -1134,9 +1195,13 @@ textarea {
 
 /* Responsive */
 @media (max-width: 980px) {
-  .pillars-grid {
+  .heritage-ledger {
     grid-template-columns: repeat(2, 1fr);
-    margin-top: 28px;
+  }
+
+  .editorial-chapter-item {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .editorial-split,
@@ -1169,7 +1234,7 @@ textarea {
     padding: 64px 0;
   }
 
-  .pillars-grid,
+  .heritage-ledger,
   .menu-grid,
   .four-col-grid,
   .ugc-form-grid {
