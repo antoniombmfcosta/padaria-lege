@@ -111,32 +111,32 @@ export default function CreatorsPage() {
               </ul>
             </div>
 
-            <div className="surface-card" style={{ backgroundColor: 'var(--bg-espresso)', color: 'var(--text-on-dark)' }}>
+            <div className="surface-card" style={{ backgroundColor: 'var(--bg-taupe)', borderColor: 'var(--border-strong)' }}>
               <span className="eyebrow">03 · Remuneração Estimada</span>
-              <h2 className="section-heading" style={{ fontSize: '1.9rem', color: '#FFFFFF' }}>
+              <h2 className="section-heading" style={{ fontSize: '1.9rem' }}>
                 Investimento por produção: R$ 300 a R$ 600
               </h2>
-              <p style={{ color: 'var(--text-on-dark-muted)', marginBottom: 20 }}>
+              <p style={{ color: 'var(--text-muted)', marginBottom: 20 }}>
                 Os valores variam conforme o formato, número de entregas e direitos de uso nas redes da Padaria Legè:
               </p>
 
               <div style={{ display: 'grid', gap: 14 }}>
-                <div style={{ padding: 16, borderRadius: 12, backgroundColor: 'rgba(251, 248, 243, 0.08)', border: '1px solid rgba(198, 146, 73, 0.32)' }}>
+                <div style={{ padding: 16, borderRadius: 12, backgroundColor: '#FFFFFF', border: '1px solid var(--border-warm)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                     <strong>Combo Descoberta</strong>
-                    <span style={{ color: '#EBC384', fontWeight: 700 }}>R$ 300</span>
+                    <span style={{ color: 'var(--accent-terracotta)', fontWeight: 700 }}>R$ 300</span>
                   </div>
-                  <span style={{ fontSize: '0.86rem', color: 'var(--text-on-dark-muted)' }}>
+                  <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
                     1 Reels/TikTok editado (30–45s) + 3 fotos em alta qualidade + degustação.
                   </span>
                 </div>
 
-                <div style={{ padding: 16, borderRadius: 12, backgroundColor: 'rgba(251, 248, 243, 0.08)', border: '1px solid rgba(198, 146, 73, 0.5)' }}>
+                <div style={{ padding: 16, borderRadius: 12, backgroundColor: '#FFFFFF', border: '1px solid var(--accent-gold)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                     <strong>Combo Experiência Completa</strong>
-                    <span style={{ color: '#EBC384', fontWeight: 700 }}>R$ 600</span>
+                    <span style={{ color: 'var(--accent-terracotta)', fontWeight: 700 }}>R$ 600</span>
                   </div>
-                  <span style={{ fontSize: '0.86rem', color: 'var(--text-on-dark-muted)' }}>
+                  <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
                     2 vídeos verticais com storytelling + cobertura em Stories + material bruto sem texto.
                   </span>
                 </div>

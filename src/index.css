@@ -1,21 +1,22 @@
 :root {
-  --bg-cream: #FBF8F3;
-  --bg-warm: #F3ECE1;
+  --bg-cream: #FAF7F2;
+  --bg-warm: #EFE7DF;
+  --bg-taupe: #E7DDD1;
   --bg-card: #FFFFFF;
-  --bg-espresso: #231710;
-  --bg-espresso-soft: #2F2017;
-  --text-primary: #231710;
-  --text-muted: #635044;
-  --text-on-dark: #FBF8F3;
-  --text-on-dark-muted: rgba(251, 248, 243, 0.74);
-  --accent-gold: #C69249;
-  --accent-gold-soft: rgba(198, 146, 73, 0.14);
-  --accent-terracotta: #9E4427;
-  --accent-terracotta-hover: #7F341C;
-  --border-warm: rgba(35, 23, 16, 0.10);
-  --border-strong: rgba(35, 23, 16, 0.20);
-  --shadow-soft: 0 12px 36px rgba(35, 23, 16, 0.06);
-  --shadow-hover: 0 22px 48px rgba(35, 23, 16, 0.12);
+  --bg-espresso: #4A3326;
+  --bg-espresso-soft: #5B4031;
+  --text-primary: #4A3326;
+  --text-muted: #745C4C;
+  --text-on-dark: #FAF7F2;
+  --text-on-dark-muted: rgba(250, 247, 242, 0.85);
+  --accent-gold: #8C684C;
+  --accent-gold-soft: rgba(140, 104, 76, 0.14);
+  --accent-terracotta: #6B4632;
+  --accent-terracotta-hover: #523424;
+  --border-warm: rgba(74, 51, 38, 0.13);
+  --border-strong: rgba(74, 51, 38, 0.24);
+  --shadow-soft: 0 12px 36px rgba(74, 51, 38, 0.06);
+  --shadow-hover: 0 22px 48px rgba(74, 51, 38, 0.12);
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --container: 1200px;
@@ -79,8 +80,8 @@ textarea {
 }
 
 .section-dark {
-  background-color: var(--bg-espresso);
-  color: var(--text-on-dark);
+  background-color: var(--bg-taupe);
+  color: var(--text-primary);
 }
 
 .eyebrow {
@@ -96,7 +97,7 @@ textarea {
 }
 
 .section-dark .eyebrow {
-  color: var(--accent-gold);
+  color: var(--accent-terracotta);
 }
 
 .serif-title {
@@ -133,7 +134,7 @@ textarea {
 }
 
 .section-dark .lead-text {
-  color: var(--text-on-dark-muted);
+  color: var(--text-muted);
 }
 
 /* Buttons */
@@ -200,8 +201,9 @@ textarea {
 
 /* Heritage Bar & Navbar */
 .heritage-strip {
-  background-color: var(--bg-espresso);
-  color: var(--text-on-dark-muted);
+  background-color: var(--bg-taupe);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-warm);
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-align: center;
@@ -209,15 +211,15 @@ textarea {
 }
 
 .heritage-strip strong {
-  color: var(--accent-gold);
-  font-weight: 600;
+  color: var(--accent-terracotta);
+  font-weight: 700;
 }
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 120;
-  background-color: rgba(251, 248, 243, 0.92);
+  background-color: rgba(250, 247, 242, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-warm);
 }
@@ -227,13 +229,26 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  height: 76px;
+  height: 82px;
 }
 
 .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1;
+}
+
+.brand-logo-img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.brand-text-stack {
   display: flex;
   flex-direction: column;
-  line-height: 1;
 }
 
 .brand-name {
@@ -331,7 +346,7 @@ textarea {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background-color: var(--bg-espresso);
+  background-color: #D8C7B8;
 }
 
 .hero-bg-img {
@@ -349,9 +364,9 @@ textarea {
   inset: 0;
   background: linear-gradient(
     95deg,
-    rgba(24, 15, 10, 0.88) 0%,
-    rgba(24, 15, 10, 0.68) 52%,
-    rgba(24, 15, 10, 0.34) 100%
+    rgba(74, 51, 38, 0.80) 0%,
+    rgba(74, 51, 38, 0.56) 52%,
+    rgba(74, 51, 38, 0.24) 100%
   );
 }
 
@@ -849,11 +864,60 @@ textarea {
   color: var(--text-primary);
 }
 
+/* Archival History Showcase */
+.archival-photo-showcase {
+  background-color: var(--bg-warm);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-hover);
+  margin-bottom: 42px;
+}
+
+.archival-photo-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-warm);
+  aspect-ratio: 4 / 3;
+  max-height: 520px;
+  width: 100%;
+}
+
+.archival-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.archival-photo-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 6px 2px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.archival-photo-caption strong {
+  color: var(--text-primary);
+}
+
 /* Footer */
 .site-footer {
-  background-color: var(--bg-espresso);
-  color: var(--text-on-dark);
+  background-color: var(--bg-taupe);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-strong);
   padding: 68px 0 32px;
+}
+
+.footer-logo-img {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-bottom: 12px;
 }
 
 .footer-grid {
@@ -861,7 +925,7 @@ textarea {
   grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
   gap: 36px;
   padding-bottom: 42px;
-  border-bottom: 1px solid rgba(251, 248, 243, 0.12);
+  border-bottom: 1px solid var(--border-warm);
 }
 
 .footer-heading {
@@ -869,7 +933,7 @@ textarea {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-gold);
+  color: var(--accent-terracotta);
   margin: 0 0 14px;
 }
 
@@ -881,11 +945,12 @@ textarea {
   flex-direction: column;
   gap: 9px;
   font-size: 0.92rem;
-  color: var(--text-on-dark-muted);
+  color: var(--text-muted);
 }
 
 .footer-list a:hover {
-  color: #FFFFFF;
+  color: var(--text-primary);
+  text-decoration: underline;
 }
 
 .footer-bottom {
@@ -895,7 +960,7 @@ textarea {
   justify-content: space-between;
   gap: 12px;
   font-size: 0.84rem;
-  color: var(--text-on-dark-muted);
+  color: var(--text-muted);
 }
 
 /* Fabio Mascot Widget (Corner Hover / Mobile Tap) */
@@ -1026,17 +1091,18 @@ textarea {
   gap: 11px;
   padding: 7px 16px 7px 7px;
   border-radius: 999px;
-  background-color: var(--bg-espresso);
-  color: var(--bg-cream);
-  border: 1px solid rgba(198, 146, 73, 0.55);
-  box-shadow: 0 14px 34px rgba(24, 15, 10, 0.28);
+  background-color: #FAF7F2;
+  color: var(--text-primary);
+  border: 1.5px solid var(--accent-gold);
+  box-shadow: 0 14px 34px rgba(74, 51, 38, 0.18);
   cursor: pointer;
   animation: fabioFloat 3.6s ease-in-out infinite;
-  transition: background-color var(--transition), transform var(--transition);
+  transition: background-color var(--transition), transform var(--transition), border-color var(--transition);
 }
 
 .fabio-trigger:hover {
-  background-color: var(--accent-terracotta);
+  background-color: var(--bg-warm);
+  border-color: var(--accent-terracotta);
 }
 
 .fabio-avatar-sm {
@@ -1063,7 +1129,7 @@ textarea {
 
 .fabio-trigger-label span {
   font-size: 0.72rem;
-  color: #EBC384;
+  color: var(--accent-terracotta);
 }
 
 /* Responsive */

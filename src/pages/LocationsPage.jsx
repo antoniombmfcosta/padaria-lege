@@ -67,14 +67,14 @@ export default function LocationsPage() {
                 Montamos tábuas de pães artesanais, kits de café da manhã para empresas em Atibaia, cestas comemorativas e bolos sob encomenda preparados no dia da entrega.
               </p>
             </div>
-            <div className="surface-card" style={{ backgroundColor: 'var(--bg-espresso-soft)', borderColor: 'rgba(251, 248, 243, 0.14)', color: 'var(--text-on-dark)' }}>
+            <div className="surface-card">
               <h3 className="serif-title" style={{ fontSize: '1.5rem' }}>
                 Atendimento direto no balcão
               </h3>
-              <p style={{ color: 'var(--text-on-dark-muted)', marginBottom: 16 }}>
+              <p style={{ color: 'var(--text-muted)', marginBottom: 16 }}>
                 Visite qualquer uma das duas unidades com pelo menos 24h de antecedência para personalizar sua encomenda de pães, lanches ou confeitaria.
               </p>
-              <span style={{ fontSize: '0.88rem', color: '#EBC384', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.88rem', color: 'var(--accent-terracotta)', fontWeight: 700 }}>
                 Instagram oficial para novidades: {BAKERY_INFO.instagram}
               </span>
             </div>

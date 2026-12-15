@@ -8,13 +8,15 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <div className="brand-name" style={{ color: '#FBF8F3', marginBottom: 8 }}>
-              Padaria Legè
-            </div>
-            <p style={{ color: 'rgba(251, 248, 243, 0.72)', fontSize: '0.92rem', maxWidth: '34ch', margin: '0 0 14px' }}>
+            <img
+              src="./images/logo-padaria-lege.jpg"
+              alt="Logo Padaria Legè"
+              className="footer-logo-img"
+            />
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', maxWidth: '34ch', margin: '0 0 12px' }}>
               A mais antiga padaria de Atibaia. Desde 1908, mantendo o forno a lenha aceso com raízes italianas, panificação artesanal e hospitalidade.
             </p>
-            <span style={{ fontSize: '0.8rem', color: '#C69249', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.82rem', color: 'var(--accent-terracotta)', fontWeight: 700 }}>
               Atibaia · São Paulo · {BAKERY_INFO.instagram}
             </span>
           </div>

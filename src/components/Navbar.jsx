@@ -22,8 +22,15 @@ export default function Navbar() {
       <header className="site-header">
         <div className="container navbar-inner">
           <Link to="/" className="brand-mark" onClick={() => setMobileOpen(false)}>
-            <span className="brand-name">Padaria Legè</span>
-            <span className="brand-sub">Atibaia · Desde 1908</span>
+            <img
+              src="./images/logo-padaria-lege.jpg"
+              alt="Logo Padaria Legè"
+              className="brand-logo-img"
+            />
+            <span className="brand-text-stack">
+              <span className="brand-name" style={{ fontSize: '1.28rem' }}>Padaria Legè</span>
+              <span className="brand-sub">Atibaia · Desde 1908</span>
+            </span>
           </Link>
 
           <nav className="nav-links" aria-label="Navegação principal">

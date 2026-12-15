@@ -20,6 +20,21 @@ export default function HistoryPage() {
 
       <section className="section">
         <div className="container">
+          <div className="archival-photo-showcase">
+            <div className="archival-photo-frame">
+              <img
+                src="./images/history-cart-1908.jpg"
+                alt="Registro histórico da antiga carroça de entregas da Padaria Legè em Atibaia"
+              />
+            </div>
+            <div className="archival-photo-caption">
+              <span>
+                <strong>Acervo Histórico · Padaria Legè:</strong> Antiga carroça de entregas percorrendo as ruas de Atibaia nos primeiros anos da padaria.
+              </span>
+              <span>Registro preservado · Desde 1908</span>
+            </div>
+          </div>
+
           <div className="timeline-grid">
             {HISTORY_CHAPTERS.map((chapter) => (
               <article className="timeline-card" key={chapter.num}>

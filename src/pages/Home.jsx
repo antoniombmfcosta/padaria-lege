@@ -122,11 +122,11 @@ export default function Home() {
 
             <div className="editorial-image-frame">
               <img
-                src="./images/menu-baguete.jpg"
-                alt="Baguetes francesas de fermentação natural da Padaria Legè"
+                src="./images/history-cart-1908.jpg"
+                alt="Registro histórico da carroça de entregas da Padaria Legè em Atibaia"
               />
               <span className="editorial-caption-pill">
-                Forno a lenha &amp; fermentação natural · Atibaia/SP
+                Acervo histórico · Entregas da Padaria Legè em Atibaia
               </span>
             </div>
           </div>
