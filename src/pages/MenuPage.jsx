@@ -92,10 +92,6 @@ export default function MenuPage() {
               );
             })}
           </div>
-
-          <div className="editorial-disclaimer">
-            <strong>Recomendação editorial:</strong> Imagens produzidas em caráter ilustrativo para esta apresentação acadêmica. Na entrega oficial à Padaria Legè, recomendamos substituir pelas fotografias reais de cada produto e confirmar os valores vigentes no balcão.
-          </div>
         </div>
       </section>
     </>

@@ -52,7 +52,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Padaria Legè · Atibaia/SP. Tradição desde {BAKERY_INFO.foundedYear}.</span>
-          <span>Projeto Acadêmico · António Costa, Karen &amp; Vitor</span>
+          <span>Atibaia · São Paulo · Centro &amp; Vila Thais</span>
         </div>
       </div>
     </footer>
